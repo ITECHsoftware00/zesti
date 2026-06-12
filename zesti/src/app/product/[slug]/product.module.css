@@ -1,0 +1,969 @@
+/* ─── Product Page Layout ──────────────────────────────────────────────────── */
+.root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* ─── Back Navigation ──────────────────────────────────────────────────────── */
+.backNav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color var(--transition-medium), backdrop-filter var(--transition-medium);
+}
+
+.backNavScrolled {
+  background-color: color-mix(in srgb, var(--color-bg) 80%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.backLink {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+  transition: opacity var(--transition-fast);
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.backLink:hover {
+  opacity: 1;
+}
+
+.backLinkArrow {
+  display: flex;
+  align-items: center;
+  transition: transform var(--transition-fast);
+}
+
+.backLink:hover .backLinkArrow {
+  transform: translateX(-3px);
+}
+
+.navLogo {
+  font-family: var(--font-primary);
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.navLogoDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  display: inline-block;
+}
+
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cartTrigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 100px;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  color: var(--color-text);
+}
+
+.cartTrigger:hover {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.cartCount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-accent);
+  color: white;
+  font-size: 10px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  padding: 0 4px;
+}
+
+/* ─── Hero Section ─────────────────────────────────────────────────────────── */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  padding-top: 5rem;
+}
+
+.heroImageSide {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem;
+}
+
+.heroImageBg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  filter: blur(60px);
+  transform: scale(1.5);
+}
+
+.heroImage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  max-height: 80vh;
+  object-fit: contain;
+  animation: floatIn 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.25));
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.heroImageDecor {
+  position: absolute;
+  z-index: 0;
+  width: 65%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.4;
+}
+
+.heroImageDecorInner {
+  position: absolute;
+  z-index: 0;
+  width: 45%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.3;
+}
+
+/* ─── Hero Details Side ────────────────────────────────────────────────────── */
+.heroDetails {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 4rem 4rem 2rem;
+  border-left: 1px solid var(--color-border);
+  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: 0.2s;
+  opacity: 0;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.5;
+  margin-bottom: 2rem;
+}
+
+.breadcrumbSep {
+  opacity: 0.3;
+}
+
+.tagRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.productTag {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.productTagAccent {
+  color: white;
+}
+
+.ratingBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.ratingStar {
+  color: #f5a623;
+  font-size: 0.85rem;
+}
+
+.productName {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.05;
+  margin-bottom: 0.5rem;
+}
+
+.productTagline {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-style: italic;
+  opacity: 0.6;
+  margin-bottom: 2rem;
+}
+
+.productDescription {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  opacity: 0.8;
+  max-width: 520px;
+  margin-bottom: 2.5rem;
+}
+
+/* ─── Price & Add to Cart ──────────────────────────────────────────────────── */
+.priceRow {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.price {
+  font-family: var(--font-primary);
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.priceUnit {
+  font-size: 0.85rem;
+  font-weight: 400;
+  opacity: 0.5;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.addToCartRow {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  align-items: stretch;
+}
+
+.qtySelector {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.qtyBtn {
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: background-color var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qtyBtn:hover {
+  background-color: var(--color-card-bg);
+}
+
+.qtyVal {
+  padding: 0 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  min-width: 40px;
+  text-align: center;
+}
+
+.addToCartBtn {
+  flex: 1;
+  padding: 1rem 2rem;
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.addToCartBtn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.addToCartBtnSuccess {
+  background-color: #28a745;
+}
+
+/* ─── Product Promises ─────────────────────────────────────────────────────── */
+.promises {
+  display: flex;
+  gap: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.promiseItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  opacity: 0.6;
+}
+
+.promiseIcon {
+  font-size: 1rem;
+}
+
+/* ─── Details Sections ─────────────────────────────────────────────────────── */
+.detailsSection {
+  padding: 6rem 2rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.detailsInner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4rem;
+}
+
+/* ─── Ingredients Panel ────────────────────────────────────────────────────── */
+.panelHeading {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  opacity: 0.4;
+  margin-bottom: 1.5rem;
+}
+
+.ingredientsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ingredientItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.ingredientItem:hover {
+  border-color: var(--color-text);
+  transform: translateX(4px);
+}
+
+.ingredientDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ingredientName {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+/* ─── Nutrition Panel ──────────────────────────────────────────────────────── */
+.nutritionGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.nutritionCard {
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.nutritionValue {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1;
+  margin-bottom: 0.35rem;
+}
+
+.nutritionLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.5;
+  font-weight: 600;
+}
+
+/* ─── Benefits Panel ───────────────────────────────────────────────────────── */
+.benefitsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.benefitItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.benefitCheck {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: white;
+  margin-top: 2px;
+}
+
+.benefitText {
+  opacity: 0.85;
+}
+
+/* ─── Story Section ────────────────────────────────────────────────────────── */
+.storyBlock {
+  padding: 6rem 2rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.storyBlockInner {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.storyBlockQuote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-style: italic;
+  line-height: 1.4;
+  margin-bottom: 1.5rem;
+}
+
+.storyBlockText {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  opacity: 0.7;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ─── Related Products ─────────────────────────────────────────────────────── */
+.relatedSection {
+  padding: 6rem 2rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.relatedInner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.relatedHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.relatedTitle {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 400;
+}
+
+.relatedViewAll {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  border-bottom: 1px solid var(--color-text);
+  padding-bottom: 2px;
+  transition: opacity var(--transition-fast);
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.relatedViewAll:hover {
+  opacity: 0.6;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+/* ─── Related Product Card ─────────────────────────────────────────────────── */
+.relatedCard {
+  display: block;
+  position: relative;
+  background-color: var(--color-card-bg);
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  border: 1px solid var(--color-border);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+  text-decoration: none;
+  color: inherit;
+}
+
+.relatedCard:hover {
+  border-color: var(--color-text);
+  transform: translateY(-4px);
+}
+
+.relatedCardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.relatedCard:hover .relatedCardImage {
+  transform: scale(1.05);
+}
+
+.relatedCardOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.5rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 100%);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.relatedCardTag {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-bottom: 0.25rem;
+  display: inline-block;
+  color: white;
+}
+
+.relatedCardName {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.relatedCardPrice {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* ─── Footer ───────────────────────────────────────────────────────────────── */
+.footer {
+  padding: 4rem 2rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.footerInner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+.footerLinks {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footerLink {
+  text-decoration: none;
+  color: inherit;
+  transition: opacity var(--transition-fast);
+}
+
+.footerLink:hover {
+  opacity: 0.6;
+}
+
+/* ─── Cart Sidebar ─────────────────────────────────────────────────────────── */
+.cartOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 2000;
+  animation: fadeIn 0.4s forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cartSidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 450px;
+  background-color: var(--color-bg);
+  border-left: 1px solid var(--color-border);
+  z-index: 2001;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+  transform: translateX(100%);
+  transition: transform var(--transition-medium);
+}
+
+.cartSidebarOpen {
+  transform: translateX(0);
+}
+
+.cartHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cartTitle {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cartClose {
+  padding: 0.5rem;
+  opacity: 0.6;
+  transition: opacity var(--transition-fast);
+}
+
+.cartClose:hover {
+  opacity: 1;
+}
+
+.cartEmpty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  gap: 1rem;
+}
+
+.cartEmptyIcon {
+  font-size: 3rem;
+}
+
+.cartEmptyBtn {
+  margin-top: 1rem;
+  padding: 1rem 2rem;
+  border: 1px solid var(--color-text);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.cartEmptyBtn:hover {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.cartList {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cartItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 1.5rem;
+}
+
+.cartItemAccent {
+  width: 48px;
+  height: 64px;
+  border-radius: 4px;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid var(--color-border);
+}
+
+.cartItemInfo {
+  flex: 1;
+}
+
+.cartItemName {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  margin-bottom: 0.25rem;
+}
+
+.cartItemPrice {
+  font-weight: 700;
+}
+
+.cartQtyGroup {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+}
+
+.cartQtyBtn {
+  padding: 0.25rem 0.75rem;
+  font-weight: 700;
+}
+
+.cartQtyVal {
+  padding: 0 0.5rem;
+  font-size: 0.9rem;
+}
+
+.removeBtn {
+  opacity: 0.4;
+  transition: opacity var(--transition-fast);
+  padding: 0.5rem;
+}
+
+.removeBtn:hover {
+  opacity: 1;
+  color: var(--color-accent);
+}
+
+.cartFoot {
+  padding: 2rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cartRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem;
+}
+
+.cartLabel {
+  opacity: 0.6;
+}
+
+.cartTotal {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.cartShip {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  text-align: center;
+}
+
+.checkoutBtn {
+  width: 100%;
+  padding: 1.25rem;
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: opacity var(--transition-fast);
+}
+
+.checkoutBtn:hover {
+  opacity: 0.9;
+}
+
+/* ─── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .heroImageSide {
+    padding: 6rem 2rem 2rem;
+    min-height: 50vh;
+  }
+
+  .heroDetails {
+    border-left: none;
+    border-top: 1px solid var(--color-border);
+    padding: 3rem 2rem;
+  }
+
+  .detailsGrid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .relatedGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .promises {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .relatedGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .relatedHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .addToCartRow {
+    flex-direction: column;
+  }
+
+  .nutritionGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .relatedGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .nutritionGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .promises {
+    flex-direction: column;
+  }
+}
